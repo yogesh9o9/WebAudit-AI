@@ -1,0 +1,30 @@
+{
+  "name": "webaudit-ai",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.16.0"
+  },
+  "scripts": {
+    "prepare": "node prepare.mjs",
+    "build": "vite build",
+    "migrate": "wrangler d1 migrations apply DB --local",
+    "dev": "npm run build && npm run migrate && wrangler dev --local",
+    "test": "node --experimental-strip-types --test tests/url.mjs && python -B tests/test_audit.py"
+  },
+  "dependencies": {
+    "react": "19.2.6",
+    "react-dom": "19.2.6",
+    "lucide-react": "1.31.0",
+    "@micropython/micropython-webassembly-pyscript": "1.29.0-6"
+  },
+  "devDependencies": {
+    "vite": "8.0.13",
+    "wrangler": "4.92.0",
+    "typescript": "5.9.3",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "@cloudflare/workers-types": "4.20260515.1"
+  }
+}
